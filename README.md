@@ -3,6 +3,7 @@
 [![MCP Server](https://img.shields.io/badge/MCP-Server-cyan)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Live URL](https://img.shields.io/badge/Live-https%3A%2F%2Fd3v.tools-blue)](https://d3v.tools)
+[![smithery badge](https://smithery.ai/badge/mr-gigiliiii/d3vtools)](https://smithery.ai/servers/mr-gigiliiii/d3vtools)
 
 A **Model Context Protocol (MCP)** server that provides AI agents with access to **100+ developer utilities** — encoders, decoders, color converters, cryptographic tools, formatters, and more. Built for AI coding assistants that need to transform data, inspect formats, or convert between units during development.
 
