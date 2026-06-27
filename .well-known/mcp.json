@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "servers": [
+    {
+      "name": "d3vtools-catalog-server",
+      "description": "Discover and execute D3vTools API tools — 100+ developer utilities (encode/decode, color converters, crypto, formatters, etc.).",
+      "url": "https://d3v.tools/mcp/tools",
+      "transport": "streamable-http",
+      "authentication": {
+        "type": "none"
+      },
+      "capabilities": [
+        "tools"
+      ],
+      "instructions": "Discover and execute D3vTools API tools. Use list_tools_catalog first, then get_tool_details, then execute_tool.",
+      "tools_preview": [
+        {
+          "name": "list_tools_catalog",
+          "description": "List all available D3vTools tools with categories, endpoints, and request contract hints.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "Optional category slug filter."
+              },
+              "tier": {
+                "type": "string",
+                "description": "Optional tier filter (free or premium)."
+              },
+              "slug": {
+                "type": "string",
+                "description": "Optional specific tool slug filter."
+              }
+            }
+          }
+        },
+        {
+          "name": "get_tool_details",
+          "description": "Get detailed API and request-parameter information for one D3vTools tool.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "Tool category slug."
+              },
+              "slug": {
+                "type": "string",
+                "description": "Tool slug."
+              }
+            },
+            "required": [
+              "category",
+              "slug"
+            ]
+          }
+        },
+        {
+          "name": "execute_tool",
+          "description": "Execute a D3vTools tool with input and optional parameters.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "Tool category slug."
+              },
+              "slug": {
+                "type": "string",
+                "description": "Tool slug."
+              },
+              "input": {
+                "type": "string",
+                "description": "Primary input value for the tool."
+              },
+              "options": {
+                "type": "object",
+                "description": "Optional structured arguments for complex tools."
+              },
+              "from": {
+                "type": "string",
+                "description": "Optional source unit for conversion tools."
+              },
+              "to": {
+                "type": "string",
+                "description": "Optional destination unit for conversion tools."
+              },
+              "value": {
+                "type": "string",
+                "description": "Optional conversion value when using from/to."
+              }
+            },
+            "required": [
+              "category",
+              "slug"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
